@@ -33,4 +33,11 @@ app.get('/admin', checkAdmin, (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
+const products = [
+  { name: 'Բաժակ', price: 2000 },
+  { name: 'Շապիկ', price: 5000 },
+  { name: 'Գլխարկ', price: 3000 }
+];
+
+app.get('/api/products', (req, res) => res.json(products));
 app.listen(PORT, () => console.log('Սերվերը աշխատում է, պորտ՝ ' + PORT));
