@@ -17,16 +17,25 @@
     <button type="submit">Ուղարկել</button>
   </form>
 
-  <script>
-    fetch('/api/products')
-      .then(res => res.json())
-      .then(items => {
-        for (const p of items) {
-          const li = document.createElement('li');
-          li.textContent = p.name + ' — ' + p.price + ' դրամ';
-          document.getElementById('products').appendChild(li);
-        }
-      });
-  </script>
+ <script>
+  fetch('/api/products')
+    .then(res => res.json())
+    .then(items => {
+      for (const p of items) {
+        const li = document.createElement('li');
+        li.textContent = p.name + ' — ' + p.price + ' դրամ ';
+
+        const btn = document.createElement('button');
+        btn.textContent = 'Պատվիրել';
+        btn.onclick = () => {
+          document.querySelector('[name=text]').value = 'Պատվիրում եմ՝ ' + p.name;
+          document.querySelector('[name=name]').focus();
+        };
+
+        li.appendChild(btn);
+        document.getElementById('products').appendChild(li);
+      }
+    });
+</script>
 </body>
 </html>
